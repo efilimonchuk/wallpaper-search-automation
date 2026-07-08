@@ -8,6 +8,8 @@
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:search": "playwright test tests/search-by-keyword.spec.ts",
+    "test:box": "playwright test tests/search-via-box.spec.ts",
+    "test:related": "playwright test tests/related-keyword.spec.ts",
     "test:classify": "playwright test tests/free-vs-premium.spec.ts",
     "test:price": "playwright test tests/price-filter.spec.ts",
     "test:download": "playwright test tests/download-free-wallpaper.spec.ts",

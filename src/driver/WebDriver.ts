@@ -55,6 +55,12 @@ export interface WebDriver {
   /** Best-effort wait for network activity to settle (never throws on timeout). */
   waitForIdle(options?: WaitOptions): Promise<void>;
 
+  /** Wait until the current URL contains the given fragment. */
+  waitForUrlContains(fragment: string, options?: WaitOptions): Promise<void>;
+
+  /** Wait until the current URL differs from `fromUrl` (i.e. a navigation happened). */
+  waitForUrlChange(fromUrl: string, options?: WaitOptions): Promise<void>;
+
   /** Read one attribute from every element matching the selector, in order. */
   attributesOf(selector: string, attribute: string): Promise<(string | null)[]>;
 

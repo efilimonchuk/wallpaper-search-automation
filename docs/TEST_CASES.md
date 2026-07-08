@@ -68,12 +68,30 @@ is downloaded while anonymous.
 majority — note it can *leak* a few premium cards, which is treated as a portal
 defect rather than an assertion failure.
 
-## TC-6 — Empty / no-result searches *(manual, edge)*
+## TC-6 — Search via the header search box **[Automated]**
+**Goal:** The real user journey through the search box works end to end.
+**Steps**
+1. Open the home page and follow **Browse Now** to the browsing portal.
+2. Type `nature` into the header search box and submit.
+**Expected**
+- The URL navigates to a keyword-search page (`/find/nature` or `?search=nature`).
+- Wallpaper results are shown.
+
+## TC-7 — Related keyword starts a new search **[Automated]**
+**Goal:** Related-keyword links on the feed launch a fresh search.
+**Steps**
+1. Open the `/find/nature` feed.
+2. Click the first related keyword that points to a different search.
+**Expected**
+- Related-keyword links are present.
+- A new `/find/<related>` feed loads with its own results.
+
+## TC-8 — Empty / no-result searches *(manual, edge)*
 **Goal:** Graceful handling of empty input and zero-result keywords.
 **Steps:** Submit an empty query; submit a nonsense keyword (e.g. `zzzxqwkjh`).
 **Expected:** No crash; a clear "no results" state for the nonsense keyword.
 
-## TC-7 — Cookie-consent banner does not block the flow *(manual, edge)*
+## TC-9 — Cookie-consent banner does not block the flow *(manual, edge)*
 **Goal:** The consent banner can be dismissed and does not break search/download.
 **Steps:** On first visit, accept the consent banner, then search and download.
 **Expected:** After accepting, search and download work normally.

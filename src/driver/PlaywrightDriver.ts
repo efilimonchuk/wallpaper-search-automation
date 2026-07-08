@@ -124,6 +124,18 @@ export class PlaywrightDriver implements WebDriver {
       });
   }
 
+  async waitForUrlContains(fragment: string, options?: WaitOptions): Promise<void> {
+    await this.page.waitForURL((url) => url.href.includes(fragment), {
+      timeout: options?.timeoutMs ?? DEFAULT_WAIT_MS,
+    });
+  }
+
+  async waitForUrlChange(fromUrl: string, options?: WaitOptions): Promise<void> {
+    await this.page.waitForURL((url) => url.href !== fromUrl, {
+      timeout: options?.timeoutMs ?? DEFAULT_WAIT_MS,
+    });
+  }
+
   attributesOf(selector: string, attribute: string): Promise<(string | null)[]> {
     return this.page
       .locator(selector)

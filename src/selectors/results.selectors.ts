@@ -16,4 +16,7 @@ export const resultsSelectors = {
 
   /** Tile attribute that carries the link to the wallpaper detail page. */
   linkAttribute: 'href',
+
+  /** Visible related-keyword links shown above a `/find/<keyword>` feed. */
+  relatedKeyword: 'a[href*="/find/"]:visible',
 } as const;

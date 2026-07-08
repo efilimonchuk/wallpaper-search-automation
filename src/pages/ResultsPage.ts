@@ -67,4 +67,32 @@ export class ResultsPage {
     }
     return premium;
   }
+
+  /** How many related-keyword links are shown above the feed. */
+  relatedKeywordCount(): Promise<number> {
+    return this.driver.count(resultsSelectors.relatedKeyword);
+  }
+
+  /**
+   * Click the first related keyword that leads to a different search and wait
+   * for the new feed to load. Returns the keyword that was opened.
+   */
+  async openRelatedKeyword(): Promise<{ keyword: string }> {
+    const from = this.driver.currentUrl();
+    const currentPath = new URL(from).pathname;
+    const hrefs = await this.driver.attributesOf(resultsSelectors.relatedKeyword, 'href');
+
+    const index = hrefs.findIndex(
+      (href) => href !== null && new URL(href, from).pathname !== currentPath,
+    );
+    if (index < 0) {
+      throw new Error('No related keyword leading to a new search was found.');
+    }
+
+    const targetPath = new URL(hrefs[index] as string, from).pathname;
+    await this.driver.clickNth(resultsSelectors.relatedKeyword, index);
+    await this.driver.waitForUrlChange(from, { timeoutMs: 30_000 });
+
+    return { keyword: decodeURIComponent(targetPath.replace('/find/', '')) };
+  }
 }

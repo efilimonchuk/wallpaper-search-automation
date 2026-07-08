@@ -41,7 +41,9 @@ BASE_URL=<portal-url> npm test
 BASE_URL=<portal-url> npm test
 
 # Individual journeys
-BASE_URL=<portal-url> npm run test:search      # search by keyword
+BASE_URL=<portal-url> npm run test:search      # search by keyword (direct)
+BASE_URL=<portal-url> npm run test:box          # search via the real header box
+BASE_URL=<portal-url> npm run test:related      # related-keyword search
 BASE_URL=<portal-url> npm run test:classify    # free vs premium
 BASE_URL=<portal-url> npm run test:price        # free/paid price filter
 BASE_URL=<portal-url> npm run test:download    # download a free wallpaper + verify file
@@ -59,6 +61,8 @@ Downloaded files are saved under `downloads/<test-name>/` and asserted on.
 | Test | File |
 |------|------|
 | Search returns relevant results | `tests/search-by-keyword.spec.ts` |
+| Search via the real header search box (home → Browse Now → type) | `tests/search-via-box.spec.ts` |
+| A related keyword starts a new search | `tests/related-keyword.spec.ts` |
 | Classify free vs premium; a free one exists | `tests/free-vs-premium.spec.ts` |
 | Price filter separates free vs paid (`free=true`/`paid=true`) | `tests/price-filter.spec.ts` |
 | Download a free wallpaper and validate the file | `tests/download-free-wallpaper.spec.ts` |
@@ -93,9 +97,11 @@ src/utils/files.ts         Download verification (exists + size + image magic by
 
 ## Notable real-world handling
 
-- **Reliable search:** the portal's header search box redirects inconsistently
-  (one variant ignores the keyword), so the suite queries the canonical
-  `/wallpapers?keyword=<keyword>` endpoint. Details in
+- **Search, two ways:** a dedicated test exercises the real header search box
+  (home → Browse Now → type → submit). Because that box redirects inconsistently
+  (one variant ignores the keyword), the *other* specs query the canonical
+  `/wallpapers?keyword=<keyword>` endpoint for determinism, and related-keyword
+  links are read from the `/find/<keyword>` feed. Details in
   [docs/TEST_CASES.md](docs/TEST_CASES.md).
 - **Cookie consent:** an intermittent consent banner is accepted automatically by
   a background watcher, which is paused around the download so it can't interrupt
