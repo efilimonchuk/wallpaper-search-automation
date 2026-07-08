@@ -1,0 +1,21 @@
+{
+  "name": "wallpaper-search-automation",
+  "version": "1.0.0",
+  "description": "End-to-end automated tests for the wallpaper portal search and download flow",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:search": "playwright test tests/search-by-keyword.spec.ts",
+    "test:classify": "playwright test tests/free-vs-premium.spec.ts",
+    "test:download": "playwright test tests/download-free-wallpaper.spec.ts",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
