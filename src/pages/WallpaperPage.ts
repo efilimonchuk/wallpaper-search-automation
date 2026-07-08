@@ -33,4 +33,18 @@ export class WallpaperPage {
       timeoutMs: 90_000,
     });
   }
+
+  /**
+   * Press Download and report the outcome: `'downloaded'` if a file transfer
+   * starts, or `'blocked'` if the premium paywall (sign-in / buy credits)
+   * appears first. Used to assert that premium wallpapers are gated.
+   */
+  attemptDownload(): Promise<'downloaded' | 'blocked' | 'neither'> {
+    return this.driver.clickThenDownloadOrBlock(
+      wallpaperSelectors.downloadButton,
+      -1,
+      wallpaperSelectors.premiumGate,
+      { timeoutMs: 20_000 },
+    );
+  }
 }

@@ -58,4 +58,13 @@ export class ResultsPage {
     }
     return free;
   }
+
+  /** The first premium tile that links to a detail page. */
+  async firstPremium(): Promise<WallpaperTile> {
+    const premium = (await this.tiles()).find((tile) => tile.premium && tile.link.length > 0);
+    if (!premium) {
+      throw new Error('No premium wallpaper was found in the search results.');
+    }
+    return premium;
+  }
 }

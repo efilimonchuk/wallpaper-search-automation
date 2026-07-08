@@ -43,7 +43,9 @@ BASE_URL=<portal-url> npm test
 # Individual journeys
 BASE_URL=<portal-url> npm run test:search      # search by keyword
 BASE_URL=<portal-url> npm run test:classify    # free vs premium
+BASE_URL=<portal-url> npm run test:price        # free/paid price filter
 BASE_URL=<portal-url> npm run test:download    # download a free wallpaper + verify file
+BASE_URL=<portal-url> npm run test:gate         # premium download is paywalled
 
 # Headed (watch it run) and HTML report
 BASE_URL=<portal-url> npm run test:headed
@@ -58,7 +60,9 @@ Downloaded files are saved under `downloads/<test-name>/` and asserted on.
 |------|------|
 | Search returns relevant results | `tests/search-by-keyword.spec.ts` |
 | Classify free vs premium; a free one exists | `tests/free-vs-premium.spec.ts` |
+| Price filter separates free vs paid (`free=true`/`paid=true`) | `tests/price-filter.spec.ts` |
 | Download a free wallpaper and validate the file | `tests/download-free-wallpaper.spec.ts` |
+| Premium download is blocked by the sign-in / credits paywall | `tests/premium-download-gate.spec.ts` |
 
 See [docs/TEST_CASES.md](docs/TEST_CASES.md) for the full proposed test cases and
 the findings from studying the live portal.

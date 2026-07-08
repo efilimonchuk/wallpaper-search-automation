@@ -76,4 +76,16 @@ export interface WebDriver {
     index: number,
     options?: WaitOptions,
   ): Promise<DownloadedFile>;
+
+  /**
+   * Click the element at `index` and report whether it started a download or was
+   * blocked by an overlay (e.g. a paywall) appearing first. Resolves to
+   * `'downloaded'`, `'blocked'` (blockSelector became visible), or `'neither'`.
+   */
+  clickThenDownloadOrBlock(
+    selector: string,
+    index: number,
+    blockSelector: string,
+    options?: WaitOptions,
+  ): Promise<'downloaded' | 'blocked' | 'neither'>;
 }

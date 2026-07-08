@@ -9,7 +9,9 @@
     "test:headed": "playwright test --headed",
     "test:search": "playwright test tests/search-by-keyword.spec.ts",
     "test:classify": "playwright test tests/free-vs-premium.spec.ts",
+    "test:price": "playwright test tests/price-filter.spec.ts",
     "test:download": "playwright test tests/download-free-wallpaper.spec.ts",
+    "test:gate": "playwright test tests/premium-download-gate.spec.ts",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit"
   },

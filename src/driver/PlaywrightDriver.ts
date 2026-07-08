@@ -175,4 +175,33 @@ export class PlaywrightDriver implements WebDriver {
       this.consentWatcherPaused = false;
     }
   }
+
+  async clickThenDownloadOrBlock(
+    selector: string,
+    index: number,
+    blockSelector: string,
+    options?: WaitOptions,
+  ): Promise<'downloaded' | 'blocked' | 'neither'> {
+    this.consentWatcherPaused = true;
+    await this.acceptConsentIfVisible();
+    try {
+      const timeout = options?.timeoutMs ?? DEFAULT_WAIT_MS;
+      const downloadWon = this.page
+        .waitForEvent('download', { timeout })
+        .then(() => 'downloaded' as const)
+        .catch(() => null);
+      const blockWon = this.page
+        .locator(blockSelector)
+        .first()
+        .waitFor({ state: 'visible', timeout })
+        .then(() => 'blocked' as const)
+        .catch(() => null);
+
+      await this.at(selector, index).click();
+
+      return (await Promise.race([downloadWon, blockWon])) ?? 'neither';
+    } finally {
+      this.consentWatcherPaused = false;
+    }
+  }
 }
